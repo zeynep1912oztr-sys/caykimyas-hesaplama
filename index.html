@@ -4,37 +4,47 @@
 <meta charset="UTF-8">
 <title>Çay Kimyasal Hesaplama</title>
 
+<!-- 📱 Mobil uyumluluk -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
 body {
     font-family: Arial, sans-serif;
     background-color: #f4f4f4;
 }
+
 .container {
-    width: 440px;
+    width: 90%;
+    max-width: 440px;
     margin: 40px auto;
     background: white;
     padding: 25px;
     border-radius: 10px;
     box-shadow: 0 0 12px rgba(0,0,0,0.1);
 }
+
 h2 {
     text-align: center;
     color: #6b2c1a;
 }
+
 label {
     font-weight: bold;
     margin-top: 15px;
     display: block;
 }
+
 select, input {
     width: 100%;
-    padding: 8px;
+    padding: 10px;
     margin-top: 5px;
+    font-size: 16px;
 }
+
 button {
     margin-top: 20px;
     width: 100%;
-    padding: 10px;
+    padding: 12px;
     background-color: #6b2c1a;
     color: white;
     border: none;
@@ -42,9 +52,11 @@ button {
     cursor: pointer;
     border-radius: 5px;
 }
+
 button:hover {
     background-color: #8a3a22;
 }
+
 #sonuc {
     margin-top: 20px;
     background-color: #eee;
@@ -76,7 +88,7 @@ button:hover {
     <label>Kaç adet içildi?</label>
     <input type="number" id="adet" value="1" min="1">
 
-    <button type="button" onclick="hesapla()">Hesapla</button>
+    <button onclick="hesapla()">Hesapla</button>
 
     <div id="sonuc">Sonuçlar burada görünecek.</div>
 </div>
@@ -94,8 +106,9 @@ function hesapla() {
         return;
     }
 
-    // Referans: 150 mL su → 3 g çay
-    const cayOrani = 3 / 150; // g/mL
+    /* Referans:
+       150 mL su → 3 g çay */
+    const cayOrani = 3 / 150; // g / mL
     const toplamHacim = hacim * adet;
     const cayMiktari = toplamHacim * cayOrani;
 
@@ -108,19 +121,19 @@ function hesapla() {
     const oran = cayMiktari / 3;
     let sonuc = "";
 
-    sonuc += <p><b>Toplam sıvı:</b> ${toplamHacim} mL</p>;
-    sonuc += <p><b>Kullanılan çay miktarı:</b> ${cayMiktari.toFixed(2)} g</p>;
+    sonuc += `<p><b>Toplam sıvı:</b> ${toplamHacim} mL</p>`;
+    sonuc += `<p><b>Kullanılan çay miktarı:</b> ${cayMiktari.toFixed(2)} g</p>`;
 
     if (veriler[cayTuru].kafein !== null) {
-        sonuc += <p><b>Kafein:</b> ${(veriler[cayTuru].kafein * oran).toFixed(1)} ppm</p>;
-        sonuc += <p><b>Polifenol:</b> ${(veriler[cayTuru].polifenol * oran).toFixed(1)} mg/L GAE</p>;
+        sonuc += `<p><b>Kafein:</b> ${(veriler[cayTuru].kafein * oran).toFixed(1)} ppm</p>`;
+        sonuc += `<p><b>Polifenol:</b> ${(veriler[cayTuru].polifenol * oran).toFixed(1)} mg/L GAE</p>`;
     } else {
-        sonuc += <p><b>Kafein:</b> Süt nedeniyle hesaplanamaz</p>;
-        sonuc += <p><b>Polifenol:</b> Süt nedeniyle hesaplanamaz</p>;
+        sonuc += `<p><b>Kafein:</b> Süt nedeniyle hesaplanamaz</p>`;
+        sonuc += `<p><b>Polifenol:</b> Süt nedeniyle hesaplanamaz</p>`;
     }
 
-    sonuc += <p><b>pH:</b> ${veriler[cayTuru].ph}</p>;
-    sonuc += <p><b>İletkenlik:</b> ${veriler[cayTuru].iletkenlik} µS/cm</p>;
+    sonuc += `<p><b>pH:</b> ${veriler[cayTuru].ph}</p>`;
+    sonuc += `<p><b>İletkenlik:</b> ${veriler[cayTuru].iletkenlik} µS/cm</p>`;
 
     document.getElementById("sonuc").innerHTML = sonuc;
 }
